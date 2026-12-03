@@ -1,8 +1,9 @@
-#import "@preview/codly:1.3.0": *
 #import "/book.typ": book-page, cross-link, templates
 #show: book-page.with(title: "基础知识拾遗")
 
 #import "/utility/include.typ": *
+#import "@preview/codly:2.0.0" as codly
+
 #set image(height: 15em, width: 80%, fit: "contain")
 
 = 基础知识拾遗
@@ -85,62 +86,66 @@ tensor([[[ 0.,  1.,  2.],         [[12., 13., 14.],
 
 *BatchNorm*：#raw("nn.BatchNorm1d(num_features = feat_dim)", lang: "py")
 
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 11, end: 35, fill: red),
   (line: 1, start: 50, end: 73, fill: red),
-))
+))[
 ```txt
 tensor([[[-1.1560, -0.9909, -0.8257],         [[ 0.8257,  0.9909,  1.1560],
          [-1.1560, -0.9909, -0.8257],          [ 0.8257,  0.9909,  1.1560],
          [-1.1560, -0.9909, -0.8257],          [ 0.8257,  0.9909,  1.1560],
          [-1.1560, -0.9909, -0.8257]],         [ 0.8257,  0.9909,  1.1560]]])
 ```
+]
 
 *InstanceNorm*：#raw("nn.InstanceNorm1d(num_features = feat_dim)", lang: "py")
 
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 11, end: 35, fill: green),
-))
+))[
 ```txt
 tensor([[[-1.2247,  0.0000,  1.2247],         [[-1.2247,  0.0000,  1.2247],
          [-1.2247,  0.0000,  1.2247],          [-1.2247,  0.0000,  1.2247],
          [-1.2247,  0.0000,  1.2247],          [-1.2247,  0.0000,  1.2247],
          [-1.2247,  0.0000,  1.2247]],         [-1.2247,  0.0000,  1.2247]]])
 ```
+]
 
 *GroupNorm*：#raw("nn.GroupNorm(num_groups = int(feat_dim / 2), num_channels = feat_dim)", lang: "py")
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 11, end: 35, fill: yellow),
   (line: 2, start: 11, end: 35, fill: yellow),
-))
+))[
 ```txt
 tensor([[[-1.4638, -0.8783, -0.2928],         [[-1.4638, -0.8783, -0.2928],
          [ 0.2928,  0.8783,  1.4638],          [ 0.2928,  0.8783,  1.4638],
          [-1.4638, -0.8783, -0.2928],          [-1.4638, -0.8783, -0.2928],
          [ 0.2928,  0.8783,  1.4638]],         [ 0.2928,  0.8783,  1.4638]]])
 ```
+]
 
 *LayerNorm（卷积）*：#raw("nn.GroupNorm(num_groups = 1, num_channels = feat_dim)", lang: "py")
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 11, end: 35, fill: orange),
   (line: 2, start: 11, end: 35, fill: orange),
   (line: 3, start: 11, end: 35, fill: orange),
   (line: 4, start: 11, end: 35, fill: orange),
-))
+))[
 ```txt
 tensor([[[-1.5933, -1.3036, -1.0139],         [[-1.5933, -1.3036, -1.0139],
          [-0.7242, -0.4345, -0.1448],          [-0.7242, -0.4345, -0.1448],
          [ 0.1448,  0.4345,  0.7242],          [ 0.1448,  0.4345,  0.7242],
          [ 1.0139,  1.3036,  1.5933]],         [ 1.0139,  1.3036,  1.5933]]])
 ```
+]
 
 *LayerNorm（时序序列）*：#raw("nn.LayerNorm(normalized_shape = feat_dim)", lang: "py") 
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 11, end: 17, fill: purple),
   (line: 2, start: 11, end: 17, fill: purple),
   (line: 3, start: 11, end: 17, fill: purple),
   (line: 4, start: 11, end: 17, fill: purple),
-))
+))[
 ```txt
 tensor([[[-1.3416, -1.3416, -1.3416],         [[-1.3416, -1.3416, -1.3416],
          [-0.4472, -0.4472, -0.4472],          [-0.4472, -0.4472, -0.4472],
@@ -149,11 +154,12 @@ tensor([[[-1.3416, -1.3416, -1.3416],         [[-1.3416, -1.3416, -1.3416],
 # 已对输入与输出数据进行转置处理 
 # lnl(input_tensor.permute((0, 2, 1))).permute((0, 2, 1))
 ```
+]
 
 *LayerNorm（单一特征）*：#raw("nn.LayerNorm(normalized_shape = feat_dim)", lang: "py") 
-#codly(highlights: (
+#codly.new(highlights: (
   (line: 1, start: 10, end: 43, fill: blue),
-))
+))[
 ```txt
 tensor([[-1.3416, -0.4472,  0.4472,  1.3416],
         [-1.3416, -0.4472,  0.4472,  1.3416]],
@@ -162,3 +168,4 @@ tensor([[-1.3416, -0.4472,  0.4472,  1.3416],
 #   range(batch_size * feat_dim), dtype = torch.float32)
 # ).reshape((batch_size, feat_dim))
 ```
+]
