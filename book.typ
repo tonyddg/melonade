@@ -75,10 +75,13 @@
       - #chapter("./code/ros2.typ")[ROS2 笔记]
 
     - #chapter(none)[神经网络]
-      - #chapter("./ml/ae.typ")[自编码器]
-      - #chapter("./ml/rnn_transformer.typ")[RNN 与 Transformer]
-      - #chapter("./ml/diffusion.typ")[Diffusion 笔记]
-      - #chapter("./ml/random.typ")[基础知识拾遗]
+      - #chapter(none)[神经网络理论]
+        - #chapter("./ml/theory/ae.typ")[自编码器]
+        - #chapter("./ml/theory/rnn_transformer.typ")[RNN 与 Transformer]
+        - #chapter("./ml/theory/diffusion.typ")[Diffusion 笔记]
+        - #chapter("./ml/theory/random.typ")[基础知识拾遗]
+      - #chapter(none)[神经网络开发]
+        - #chapter("./ml/program/transformer_base.typ")[Transformer 简单实现]
 
     - #chapter(none)[杂项]
       - #chapter("./random/shiroa.typ")[Shiroa 笔记]
