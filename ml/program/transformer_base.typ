@@ -3,7 +3,7 @@
 
 #import "/utility/include.typ": *
 
-#import "@preview/codly:2.0.0" as codly
+#import "@preview/codly:1.3.0": *
 
 = Transformer 简单实现
 
@@ -119,9 +119,9 @@ Decoder-Only Transformer 通常用于自回归任务，模型需要输入任意�
 简单的自注意力模块与 Decoder-Only Transformer 的实现如下
 
 #figure()[
-#codly.new(
-    path("./res/decoder_only_transformer.py"),
-)] <code:decoder_only_transformer>
+    #codly()
+    #raw(read("./res/decoder_only_transformer.py"), lang: "python", block: true,)
+] <code:decoder_only_transformer>
 
 == 现代 Transformer
 
