@@ -80,6 +80,21 @@
         - #chapter("./ml/theory/rnn_transformer.typ")[RNN 与 Transformer]
         - #chapter("./ml/theory/diffusion.typ")[Diffusion 笔记]
         - #chapter("./ml/theory/random.typ")[基础知识拾遗]
+
+      - #chapter(none)[强化学习]
+        - #chapter("./ml/rl/ch1.typ")[强化学习基本概念]
+        - #chapter("./ml/rl/ch2.typ")[价值学习]
+        - #chapter("./ml/rl/ch3.typ")[策略学习]
+        - #chapter("./ml/rl/ch4.typ")[Actor-Critic 方法]
+        - #chapter("./ml/rl/ch5.typ")[AlphaGO 中的强化学习]
+        - #chapter("./ml/rl/ch6.typ")[蒙特卡洛算法]
+        - #chapter("./ml/rl/ch7.typ")[TD 算法改进]
+        - #chapter("./ml/rl/ch8.typ")[DQN 的改进]
+        - #chapter("./ml/rl/ch9.typ")[多智能体强化学习]
+        - #chapter("./ml/rl/ch10.typ")[策略学习进阶]
+        - #chapter("./ml/rl/ch11.typ")[连续控制问题]
+        - #chapter("./ml/rl/mdp.typ")[马尔可夫决策过程]
+
       - #chapter(none)[神经网络开发]
         - #chapter("./ml/program/transformer_base.typ")[Transformer 简单实现]
 
